@@ -62,6 +62,7 @@ Configures a **Framework 13 (AMD Ryzen AI 7 350 + Radeon 860M)** for gaming:
   - `SUPER + T` $\rightarrow$ opens a new tab (`Ctrl + T`)
   - `SUPER + W` $\rightarrow$ closes current tab (`Ctrl + W`)
   - `SUPER + SHIFT + T` $\rightarrow$ reopens closed tab (`Ctrl + Shift + T`)
+  - `SUPER + R` $\rightarrow$ reloads the page (`Ctrl + R`)
   - `SUPER + Q` $\rightarrow$ closes the entire browser window (Omarchy default)
   In all other applications, system defaults (window tiling/float, window close) remain untouched.
 

@@ -26,23 +26,28 @@ fi
 
 # --- 2. SET DEFAULT BOOT STATE TO STAY-AWAKE ---
 # Omarchy 4.x uses 'omarchy toggle idle stay-awake' to prevent automatic sleep/lock.
-if [ -f "$AUTOSTART_LUA" ]; then
-    MARKER="-- Disable idle on boot (omarchy-supplement)"
-    if ! grep -qF -- "$MARKER" "$AUTOSTART_LUA"; then
-        echo "" >> "$AUTOSTART_LUA"
-        echo "$MARKER" >> "$AUTOSTART_LUA"
-        echo 'o.launch_on_start("omarchy toggle idle stay-awake")' >> "$AUTOSTART_LUA"
-        echo "Added stay-awake autostart entry to $AUTOSTART_LUA"
-    else
-        echo "Stay-awake autostart entry already present in $AUTOSTART_LUA"
-    fi
-else
+# The shell watches the stay-awake state file, so the bar indicator follows.
+# Note: 'omarchy-toggle-idle off' now means allow-idle, the opposite of what
+# older versions of this script wrote, so any existing entry is replaced.
+MARKER="-- Disable idle on boot (omarchy-supplement)"
+AUTOSTART_LINE='o.launch_on_start("omarchy toggle idle stay-awake")'
+
+if [ ! -f "$AUTOSTART_LUA" ]; then
     echo "Note: $AUTOSTART_LUA not found. Creating it..."
     mkdir -p "$(dirname "$AUTOSTART_LUA")"
-    cat > "$AUTOSTART_LUA" << 'EOF'
--- Extra autostart processes.
-o.launch_on_start("omarchy toggle idle stay-awake")
-EOF
+    echo "-- Extra autostart processes." > "$AUTOSTART_LUA"
+fi
+
+if grep -qF -- "$MARKER" "$AUTOSTART_LUA" \
+    && [ "$(grep -A1 -F -- "$MARKER" "$AUTOSTART_LUA" | tail -n 1)" = "$AUTOSTART_LINE" ]; then
+    echo "Stay-awake autostart entry already present in $AUTOSTART_LUA"
+else
+    # Drop any earlier entry (marker plus the line after it) before re-adding
+    sed -i "\|^$MARKER\$|,+1d" "$AUTOSTART_LUA"
+    [ -n "$(tail -n 1 "$AUTOSTART_LUA")" ] && echo "" >> "$AUTOSTART_LUA"
+    echo "$MARKER" >> "$AUTOSTART_LUA"
+    echo "$AUTOSTART_LINE" >> "$AUTOSTART_LUA"
+    echo "Set stay-awake autostart entry in $AUTOSTART_LUA"
 fi
 
 # --- 3. APPLY STAY-AWAKE STATE IMMEDIATELY ---

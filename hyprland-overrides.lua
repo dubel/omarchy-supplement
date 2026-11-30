@@ -75,6 +75,13 @@ o.rebind("SUPER + SHIFT + T", "Browser reopen closed tab", function()
   end
 end)
 
+-- SUPER + R -> Reload page in browser (Ctrl+R), like macOS Cmd+R
+o.rebind("SUPER + R", "Browser reload page", function()
+  if is_browser() then
+    send_keys("CTRL", "R")
+  end
+end)
+
 -- Same rule as Omarchy's default/hypr/bindings/clipboard.lua: a window counts as
 -- a terminal when it carries the "terminal" tag from default/hypr/apps/terminals.lua.
 -- Dynamic tags carry a trailing "*".
