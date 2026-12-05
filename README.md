@@ -74,6 +74,7 @@ Tweaks that bring the Omarchy experience to a Mac live in the `macos/` folder. E
 ./macos/install-all.sh        # everything below
 ./macos/install-terminal.sh   # Alacritty + Synthwave84, Powerlevel10k, Dracula tmux, modern CLI tools
 ./macos/install-vscode.sh     # VS Code: JetBrains keymap, SynthWave '84, baseline settings, `code` on PATH
+./macos/configure-touchbar.sh # Touch Bar Macs: always show F1..F12 in VS Code
 ```
 
 One-liner for the terminal on a fresh Mac:
@@ -99,6 +100,12 @@ Besides the theme, `install-terminal.sh` also adds `~/.local/bin` to `PATH` (so 
 | Hide panel + sidebars ("zen", JetBrains *Hide All Tool Windows*) | `Cmd+Shift+F12` (MacBook keyboard: `Fn+Cmd+Shift+F12`) |
 
 Other shortcuts follow the JetBrains (IntelliJ) macOS keymap.
+
+If `Cmd+Shift+A` (Find Action) does nothing, macOS is using it for *Search man Page Index in Terminal*. Disable that in **System Settings → Keyboard → Keyboard Shortcuts → Services → Text**.
+
+### Touch Bar
+
+On a MacBook with a Touch Bar, `configure-touchbar.sh` makes VS Code always show `F1`..`F12` instead of the media controls (same as **System Settings → Keyboard → Touch Bar Settings**). Add more apps to the `APPS` list in the script by bundle ID (`osascript -e 'id of app "App Name"'`). Applying a change restarts the Touch Bar, which asks for your password once.
 
 ### Tmux shortcuts
 

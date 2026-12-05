@@ -12,12 +12,16 @@ echo "         Omarchy Supplement Setup (macOS)                 "
 echo "=========================================================="
 echo ""
 
-echo "--- [1/2] Terminal (Alacritty, tmux, Oh My Zsh) ---"
+echo "--- [1/3] Terminal (Alacritty, tmux, Oh My Zsh) ---"
 "$SCRIPT_DIR/install-terminal.sh"
 
 echo ""
-echo "--- [2/2] VS Code ---"
+echo "--- [2/3] VS Code ---"
 "$SCRIPT_DIR/install-vscode.sh"
+
+echo ""
+echo "--- [3/3] Touch Bar (F-keys in VS Code) ---"
+"$SCRIPT_DIR/configure-touchbar.sh"
 
 echo ""
 echo "=========================================================="
