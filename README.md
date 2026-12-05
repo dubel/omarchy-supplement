@@ -74,7 +74,8 @@ Tweaks that bring the Omarchy experience to a Mac live in the `macos/` folder. E
 ./macos/install-all.sh        # everything below
 ./macos/install-terminal.sh   # Alacritty + Synthwave84, Powerlevel10k, Dracula tmux, modern CLI tools
 ./macos/install-vscode.sh     # VS Code: JetBrains keymap, SynthWave '84, baseline settings, `code` on PATH
-./macos/configure-touchbar.sh # Touch Bar Macs: always show F1..F12 in VS Code
+./macos/install-zed.sh        # Zed editor (Homebrew cask)
+./macos/configure-touchbar.sh # Touch Bar Macs: always show F1..F12 in VS Code and Zed
 ```
 
 One-liner for the terminal on a fresh Mac:
@@ -105,7 +106,7 @@ If `Cmd+Shift+A` (Find Action) does nothing, macOS is using it for *Search man P
 
 ### Touch Bar
 
-On a MacBook with a Touch Bar, `configure-touchbar.sh` makes VS Code always show `F1`..`F12` instead of the media controls (same as **System Settings → Keyboard → Touch Bar Settings**). Add more apps to the `APPS` list in the script by bundle ID (`osascript -e 'id of app "App Name"'`). Applying a change restarts the Touch Bar, which asks for your password once.
+On a MacBook with a Touch Bar, `configure-touchbar.sh` makes VS Code and Zed always show `F1`..`F12` instead of the media controls (same as **System Settings → Keyboard → Touch Bar Settings**). Add more apps to the `APPS` list in the script by bundle ID (`osascript -e 'id of app "App Name"'`). Applying a change restarts the Touch Bar, which asks for your password once.
 
 ### Tmux shortcuts
 

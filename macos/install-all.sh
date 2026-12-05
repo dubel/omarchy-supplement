@@ -12,15 +12,19 @@ echo "         Omarchy Supplement Setup (macOS)                 "
 echo "=========================================================="
 echo ""
 
-echo "--- [1/3] Terminal (Alacritty, tmux, Oh My Zsh) ---"
+echo "--- [1/4] Terminal (Alacritty, tmux, Oh My Zsh) ---"
 "$SCRIPT_DIR/install-terminal.sh"
 
 echo ""
-echo "--- [2/3] VS Code ---"
+echo "--- [2/4] VS Code ---"
 "$SCRIPT_DIR/install-vscode.sh"
 
 echo ""
-echo "--- [3/3] Touch Bar (F-keys in VS Code) ---"
+echo "--- [3/4] Zed ---"
+"$SCRIPT_DIR/install-zed.sh"
+
+echo ""
+echo "--- [4/4] Touch Bar (F-keys in VS Code and Zed) ---"
 "$SCRIPT_DIR/configure-touchbar.sh"
 
 echo ""

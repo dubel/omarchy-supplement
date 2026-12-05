@@ -14,6 +14,7 @@ set -e
 # Find an app's ID with: osascript -e 'id of app "App Name"'
 APPS=(
     com.microsoft.VSCode
+    dev.zed.Zed
 )
 
 info()    { echo -e "\033[0;34m[INFO]\033[0m $1"; }
