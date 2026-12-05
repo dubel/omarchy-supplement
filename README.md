@@ -66,19 +66,39 @@ Configures a **Framework 13 (AMD Ryzen AI 7 350 + Radeon 860M)** for gaming:
   - `SUPER + Q` $\rightarrow$ closes the entire browser window (Omarchy default)
   In all other applications, system defaults (window tiling/float, window close) remain untouched.
 
-## macOS Terminal Replicator
+## macOS (`macos/`)
 
-To reproduce the Omarchy terminal feel (Alacritty + Synthwave84 theme, Powerlevel10k, Dracula Tmux top bar, and modern CLI tools) on macOS:
+Tweaks that bring the Omarchy experience to a Mac live in the `macos/` folder. Each script is idempotent and can be run on its own (do NOT run with sudo):
 
 ```bash
-# Option A: From this cloned repo on macOS
-./install-macos-terminal.sh
-
-# Option B: One-liner on a fresh Mac (do NOT run with sudo!)
-bash -c "$(curl -fsSL https://raw.githubusercontent.com/dubel/omarchy-supplement/main/install-macos-terminal.sh)"
+./macos/install-all.sh        # everything below
+./macos/install-terminal.sh   # Alacritty + Synthwave84, Powerlevel10k, Dracula tmux, modern CLI tools
+./macos/install-vscode.sh     # VS Code: JetBrains keymap, SynthWave '84, baseline settings, `code` on PATH
 ```
 
-Besides the theme, the installer also adds `~/.local/bin` to `PATH` (so the Claude Code native install is found), pins Alacritty to the Dock, and gives Alacritty a standard macOS title bar. The script is safe to re-run, but it overwrites `~/.tmux.conf`, `~/.config/alacritty/alacritty.toml` and the Ghostty config, so put any custom changes into the script.
+One-liner for the terminal on a fresh Mac:
+
+```bash
+bash -c "$(curl -fsSL https://raw.githubusercontent.com/dubel/omarchy-supplement/main/macos/install-terminal.sh)"
+```
+
+### Terminal
+
+Besides the theme, `install-terminal.sh` also adds `~/.local/bin` to `PATH` (so the Claude Code native install is found), pins Alacritty to the Dock, and gives Alacritty a standard macOS title bar. The script is safe to re-run, but it overwrites `~/.tmux.conf`, `~/.config/alacritty/alacritty.toml` and the Ghostty config, so put any custom changes into the script.
+
+### VS Code
+
+`install-vscode.sh` is the macOS port of `install-ide-configs.sh`. Install VS Code yourself first (any location works, `/Applications` is recommended), then run the script. It:
+- installs the JetBrains (IntelliJ) keybindings and SynthWave '84 theme extensions,
+- copies `macos/configs/vscode/settings.json` and `keybindings.json` to `~/Library/Application Support/Code/User/` (a differing existing file is first backed up as `*.backup_omarchy.<timestamp>`, so settings you changed in VS Code are not lost),
+- links the `code` command to `~/.local/bin/code`,
+- does the same for Antigravity IDE if it is installed.
+
+| Action | Shortcut |
+|---|---|
+| Hide panel + sidebars ("zen", JetBrains *Hide All Tool Windows*) | `Cmd+Shift+F12` (MacBook keyboard: `Fn+Cmd+Shift+F12`) |
+
+Other shortcuts follow the JetBrains (IntelliJ) macOS keymap.
 
 ### Tmux shortcuts
 

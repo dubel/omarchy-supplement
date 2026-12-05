@@ -153,7 +153,7 @@ fi
 
 # 8. Copy or Download .p10k.zsh configuration
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-LOCAL_P10K="$SCRIPT_DIR/3rdparty-assets/.p10k.zsh"
+LOCAL_P10K="$SCRIPT_DIR/../3rdparty-assets/.p10k.zsh"
 TARGET_P10K="$HOME/.p10k.zsh"
 
 if [[ -f "$LOCAL_P10K" ]]; then
@@ -168,8 +168,10 @@ fi
 ZSHRC="$HOME/.zshrc"
 info "Configuring $ZSHRC..."
 
+touch "$ZSHRC"
+
 # Back up existing .zshrc
-if [[ -f "$ZSHRC" ]] && [[ ! -f "${ZSHRC}.backup_omarchy" ]]; then
+if [[ -s "$ZSHRC" ]] && [[ ! -f "${ZSHRC}.backup_omarchy" ]]; then
     cp "$ZSHRC" "${ZSHRC}.backup_omarchy"
 fi
 
@@ -192,19 +194,6 @@ export PATH="$HOME/.local/bin:$PATH"
 
 if ! grep -q ">>> Omarchy PATH bootstrap >>>" "$ZSHRC"; then
     { printf '%s\n' "$PATH_BOOTSTRAP"; cat "$ZSHRC"; } > "${ZSHRC}.omarchy_tmp" && mv "${ZSHRC}.omarchy_tmp" "$ZSHRC"
-fi
-
-# Add Homebrew shellenv if not already present
-BREW_INIT='
-# Homebrew path initialization
-if [[ -f "/opt/homebrew/bin/brew" ]]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-elif [[ -f "/usr/local/bin/brew" ]]; then
-    eval "$(/usr/local/bin/brew shellenv)"
-fi'
-
-if ! grep -q "Homebrew path initialization" "$ZSHRC"; then
-    echo "$BREW_INIT" >> "$ZSHRC"
 fi
 
 # Source .p10k.zsh
@@ -233,17 +222,6 @@ fi
 
 if ! grep -q "Omarchy CLI Aliases" "$ZSHRC"; then
     echo "$CLI_ALIASES" >> "$ZSHRC"
-fi
-
-# ~/.local/bin on PATH (Claude Code native installer and other user-level CLIs live there).
-# Without it `claude` is not found in Alacritty / tmux once this script rewrites .zshrc.
-LOCAL_BIN_PATH='
-# User-level binaries (Claude Code native installer -> ~/.local/bin)
-export PATH="$HOME/.local/bin:$PATH"
-'
-
-if ! grep -q 'export PATH="$HOME/.local/bin:$PATH"' "$ZSHRC"; then
-    echo "$LOCAL_BIN_PATH" >> "$ZSHRC"
 fi
 
 # mise (Omarchy's runtime manager) - activate only if installed
