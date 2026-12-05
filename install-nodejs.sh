@@ -8,7 +8,7 @@
 set -e
 
 if ! command -v mise &>/dev/null; then
-    echo "mise is not installed. Please ensure you are running Omarchy."
+    echo "mise is not installed. On Omarchy it is built in; on macOS run macos/install-runtimes.sh."
     exit 1
 fi
 

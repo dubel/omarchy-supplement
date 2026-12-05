@@ -71,12 +71,22 @@ Configures a **Framework 13 (AMD Ryzen AI 7 350 + Radeon 860M)** for gaming:
 Tweaks that bring the Omarchy experience to a Mac live in the `macos/` folder. Each script is idempotent and can be run on its own (do NOT run with sudo):
 
 ```bash
-./macos/install-all.sh        # everything below
-./macos/install-terminal.sh   # Alacritty + Synthwave84, Powerlevel10k, Dracula tmux, modern CLI tools
-./macos/install-vscode.sh     # VS Code: JetBrains keymap, SynthWave '84, baseline settings, `code` on PATH
-./macos/install-zed.sh        # Zed editor (Homebrew cask)
-./macos/configure-touchbar.sh # Touch Bar Macs: always show F1..F12 in VS Code and Zed
+./macos/install-all.sh          # everything below, in this order
+./macos/install-terminal.sh     # Homebrew, Alacritty + Synthwave84, Powerlevel10k, Dracula tmux, modern CLI tools, mise
+./macos/install-dev-tools.sh    # lazygit, lazydocker, GoLand, Docker Desktop
+./macos/install-runtimes.sh     # Node.js 20 + latest Go via mise (reuses ./install-nodejs.sh, ./install-golang.sh)
+./macos/install-postgresql.sh   # PostgreSQL 18 as a login service, psql on PATH, database named after you
+./setup-github-auth.sh          # GitHub CLI + login (shared with Omarchy)
+./macos/install-apps.sh         # GitHub Desktop, Signal, Slack, Microsoft Teams, Antigravity
+./macos/install-vscode.sh       # VS Code: JetBrains keymap, SynthWave '84, baseline settings, `code` on PATH
+./macos/install-zed.sh          # Zed editor
+./macos/configure-keyboard.sh   # key repeat like Omarchy (600 ms delay, fast repeat, hold = repeat)
+./macos/configure-touchbar.sh   # Touch Bar Macs: always show F1..F12 in VS Code and Zed
 ```
+
+Apps are installed with Homebrew casks. An app that is already installed in any way (downloaded manually, App Store) is skipped. Some installers (Docker Desktop, Microsoft Teams) ask for your password. Open Docker.app once after installing to accept its license; that also puts `docker` and `docker compose` on `PATH`.
+
+`configure-keyboard.sh` also makes a held key repeat instead of opening the accent popup (like on Linux). To get the popup back: `defaults delete -g ApplePressAndHoldEnabled`. Keyboard changes apply after logging out and back in.
 
 One-liner for the terminal on a fresh Mac:
 

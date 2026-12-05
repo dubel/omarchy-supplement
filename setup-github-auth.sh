@@ -9,7 +9,14 @@ echo "Checking GitHub CLI..."
 
 # Install github-cli if it's not installed
 if ! command -v gh &>/dev/null; then
-    yay -S --noconfirm --needed github-cli
+    if command -v yay &>/dev/null; then
+        yay -S --noconfirm --needed github-cli
+    elif command -v brew &>/dev/null; then
+        brew install gh
+    else
+        echo "Install the GitHub CLI (gh) first."
+        exit 1
+    fi
 fi
 
 # Check if user is already logged in
