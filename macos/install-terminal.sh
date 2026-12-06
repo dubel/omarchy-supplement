@@ -359,6 +359,13 @@ shell.program = "$CURRENT_ZSH"
 shell.args = ["-l"]  # login shell, like Terminal.app (sources ~/.zprofile)
 osc52 = "CopyPaste"
 
+[keyboard]
+bindings = [
+    # Shift+Enter = new line without submitting (e.g. Claude Code), like on Omarchy.
+    # Sends ESC+Enter, the same as Alt+Enter.
+    { key = "Return", mods = "Shift", chars = "\u001B\r" },
+]
+
 # Synthwave84 Color Palette (Omarchy exact match)
 [colors.primary]
 background = "#240037"
