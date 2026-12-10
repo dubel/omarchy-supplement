@@ -298,6 +298,10 @@ bind | split-window -h -c "#{pane_current_path}"
 bind - split-window -v -c "#{pane_current_path}"
 bind c new-window -c "#{pane_current_path}"
 
+# prefix + x kills the pane right away, no y/n prompt (like Omarchy).
+# Killing the last pane ends the session.
+bind x kill-pane
+
 # 2. Tmux Plugin Manager (TPM)
 set -g @plugin 'tmux-plugins/tpm'
 set -g @plugin 'tmux-plugins/tmux-sensible'
