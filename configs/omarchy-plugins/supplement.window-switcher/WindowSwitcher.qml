@@ -4,6 +4,7 @@
 // SUPER + TAB steps forward, SUPER + SHIFT + TAB steps back, and letting go of
 // SUPER focuses the selected window. Windows are ordered by when they were last
 // focused, so a quick SUPER + TAB tap goes back to the previous window.
+// SUPER + ` offers only the focused app's windows, like macOS Cmd+`.
 //
 // It runs inside the already running Omarchy shell: no extra process, and no
 // process started per keypress. Previews are captured only while it is open.
@@ -51,13 +52,16 @@ Item {
   }
 
   // Windows on regular workspaces; minimized and scratchpad windows sit on
-  // special workspaces and stay out, as they do on macOS.
-  function switchableWindows() {
+  // special workspaces and stay out, as they do on macOS. A non-empty appId
+  // keeps only that app's windows.
+  function switchableWindows(appId) {
     var all = Hyprland.toplevels.values
     var list = []
     for (var i = 0; i < all.length; i++) {
       var toplevel = all[i]
-      if (toplevel.workspace && toplevel.workspace.id >= 1 && toplevel.wayland) list.push(toplevel)
+      if (!toplevel.workspace || toplevel.workspace.id < 1 || !toplevel.wayland) continue
+      if (appId !== "" && toplevel.wayland.appId !== appId) continue
+      list.push(toplevel)
     }
     // Windows focused before the shell started fall back to Hyprland's own
     // focus history, then to its window order.
@@ -73,10 +77,15 @@ Item {
     return ranked.map(function(entry) { return entry.toplevel })
   }
 
-  function step(delta) {
+  // sameApp limits a newly opened switcher to the focused app's windows; it
+  // needs at least two of them to switch between.
+  function step(delta, sameApp) {
     if (!root.active) {
-      var list = root.switchableWindows()
-      if (list.length === 0) return
+      var focused = Hyprland.activeToplevel
+      var appId = sameApp ? (focused && focused.wayland ? (focused.wayland.appId || "") : "") : ""
+      if (sameApp && appId === "") return
+      var list = root.switchableWindows(appId)
+      if (list.length < (sameApp ? 2 : 1)) return
       root.windows = list
       root.selectedIndex = list.length > 1 ? (delta > 0 ? 1 : list.length - 1) : 0
       root.active = true
@@ -168,6 +177,13 @@ Item {
     name: "window-switcher-prev"
     description: "Window switcher: previous window"
     onPressed: root.step(-1)
+  }
+
+  GlobalShortcut {
+    appid: "supplement"
+    name: "window-switcher-app-next"
+    description: "Window switcher: next window of the focused app"
+    onPressed: root.step(1, true)
   }
 
   // Sent from a release bind, which Hyprland may deliver as a release.

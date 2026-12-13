@@ -97,7 +97,7 @@ o.rebind("SUPER + SHIFT + G", "Go to folder in Nautilus or Signal", function()
 end)
 
 -- ==============================================================================
--- macOS-style window switcher (SUPER + TAB)
+-- macOS-style window switcher (SUPER + TAB, SUPER + `)
 -- ==============================================================================
 -- Drives the supplement.window-switcher shell plugin through Hyprland global
 -- shortcuts, so no process starts per keypress. Replaces Omarchy's next and
@@ -114,10 +114,20 @@ o.rebind("SUPER + TAB", "Window switcher", function()
   window_switcher("next")
 end)
 
-o.rebind("SUPER + SHIFT + TAB", "Window switcher, backwards", function()
+o.rebind("SUPER + SHIFT + TAB", "Window switcher backwards", function()
   window_switcher_held = true
   window_switcher("prev")
 end)
+
+-- SUPER + ` -> Switch between the focused app's windows, like macOS Cmd+`.
+-- Omarchy's Quake console toggle moves from SUPER + ` to SUPER + CTRL + `;
+-- SUPER + SHIFT + ` still moves a window into the Quake console.
+o.rebind("SUPER + grave", "Window switcher for the focused app", function()
+  window_switcher_held = true
+  window_switcher("app-next")
+end)
+
+o.rebind("SUPER + CTRL + grave", "Toggle Quake console", hl.dsp.workspace.toggle_special("qconsole"))
 
 -- Letting go of SUPER focuses the selected window. Like the release half of
 -- Omarchy's o.bind_hold, the release binds are transparent, ignore modifiers and
