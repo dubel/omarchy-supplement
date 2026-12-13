@@ -82,6 +82,20 @@ o.rebind("SUPER + R", "Browser reload page", function()
   end
 end)
 
+-- SUPER + SHIFT + G -> Go to folder in Nautilus, like macOS Finder Cmd+Shift+G.
+-- Ctrl+L opens Nautilus's location bar with the current path selected, so typing
+-- (e.g. ~/Downloads or /etc/hosts) replaces it. Elsewhere the key keeps Omarchy's
+-- default and launches Signal.
+o.rebind("SUPER + SHIFT + G", "Go to folder in Nautilus or Signal", function()
+  local window = hl.get_active_window()
+  local class = ((window and window.class) or ""):lower()
+  if class == "org.gnome.nautilus" then
+    send_keys("CTRL", "L")
+  else
+    hl.exec_cmd("omarchy-launch-signal")
+  end
+end)
+
 -- Same rule as Omarchy's default/hypr/bindings/clipboard.lua: a window counts as
 -- a terminal when it carries the "terminal" tag from default/hypr/apps/terminals.lua.
 -- Dynamic tags carry a trailing "*".

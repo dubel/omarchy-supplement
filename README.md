@@ -65,6 +65,7 @@ Configures a **Framework 13 (AMD Ryzen AI 7 350 + Radeon 860M)** for gaming:
   - `SUPER + R` $\rightarrow$ reloads the page (`Ctrl + R`)
   - `SUPER + Q` $\rightarrow$ closes the entire browser window (Omarchy default)
   In all other applications, system defaults (window tiling/float, window close) remain untouched.
+- **Go to Folder (macOS-style):** In Nautilus, `SUPER + SHIFT + G` opens the location bar (`Ctrl + L`) so you can type a path such as `~/Downloads` or `/etc`, like Finder's `Cmd + Shift + G`. Everywhere else it still launches Signal (Omarchy default).
 
 ## macOS (`macos/`)
 
