@@ -96,6 +96,44 @@ o.rebind("SUPER + SHIFT + G", "Go to folder in Nautilus or Signal", function()
   end
 end)
 
+-- ==============================================================================
+-- macOS-style window switcher (SUPER + TAB)
+-- ==============================================================================
+-- Drives the supplement.window-switcher shell plugin through Hyprland global
+-- shortcuts, so no process starts per keypress. Replaces Omarchy's next and
+-- previous workspace on SUPER + TAB / SUPER + SHIFT + TAB; SUPER + 1..9 and
+-- SUPER + CTRL + TAB (former workspace) still switch workspaces.
+local window_switcher_held = false
+
+local function window_switcher(action)
+  hl.dispatch(hl.dsp.global("supplement:window-switcher-" .. action))
+end
+
+o.rebind("SUPER + TAB", "Window switcher", function()
+  window_switcher_held = true
+  window_switcher("next")
+end)
+
+o.rebind("SUPER + SHIFT + TAB", "Window switcher, backwards", function()
+  window_switcher_held = true
+  window_switcher("prev")
+end)
+
+-- Letting go of SUPER focuses the selected window. Like the release half of
+-- Omarchy's o.bind_hold, the release binds are transparent, ignore modifiers and
+-- don't consume the key, so they still fire after Tab was released and never take
+-- SUPER away from apps; they act only after a SUPER + TAB press.
+local function window_switcher_release()
+  if window_switcher_held then
+    window_switcher_held = false
+    window_switcher("confirm")
+  end
+end
+
+for _, key in ipairs({ "Super_L", "Super_R" }) do
+  hl.bind(key, window_switcher_release, { release = true, transparent = true, ignore_mods = true, non_consuming = true })
+end
+
 -- Same rule as Omarchy's default/hypr/bindings/clipboard.lua: a window counts as
 -- a terminal when it carries the "terminal" tag from default/hypr/apps/terminals.lua.
 -- Dynamic tags carry a trailing "*".

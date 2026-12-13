@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "supplement.window-switcher",
+  "name": "Window switcher",
+  "version": "1.0.0",
+  "author": "omarchy-supplement",
+  "description": "SUPER + TAB window switcher with live previews, like macOS Cmd+Tab",
+  "kinds": [
+    "service"
+  ],
+  "entryPoints": {
+    "service": "WindowSwitcher.qml"
+  }
+}

@@ -56,6 +56,7 @@ echo ""
 echo "--- [6/6] Applying Omarchy desktop customizations ---"
 "$SCRIPT_DIR/install-synthwave84-theme.sh"
 "$SCRIPT_DIR/configure-bar.sh"
+"$SCRIPT_DIR/install-omarchy-plugin.sh" supplement.window-switcher
 "$SCRIPT_DIR/set-shell.sh"
 "$SCRIPT_DIR/set-nightlight.sh"
 "$SCRIPT_DIR/configure-idle-behavior.sh"
