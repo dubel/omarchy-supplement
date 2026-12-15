@@ -62,6 +62,7 @@ echo "--- [6/6] Applying Omarchy desktop customizations ---"
 "$SCRIPT_DIR/configure-idle-behavior.sh"
 "$SCRIPT_DIR/configure-screensaver.sh"
 "$SCRIPT_DIR/set-splash.sh"
+"$SCRIPT_DIR/configure-mise.sh"
 
 echo ""
 echo "=========================================================="
