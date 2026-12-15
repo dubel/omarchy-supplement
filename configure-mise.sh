@@ -2,11 +2,12 @@
 
 # Configures mise, which Omarchy uses to install and update agent CLIs.
 #
-# 1. Claude Code checks for updates every 2 days instead of every 4 hours.
-#    Omarchy's /etc/mise/conf.d/omarchy-tools.toml sets auto_update = "4h", and
-#    Claude releases several times a day, so most launches first downloaded
-#    a ~160 MB update. The override goes in ~/.config/mise/config.toml, which
-#    replaces Omarchy's whole entry for the tool, so it repeats its other options.
+# 1. Claude Code, Codex and OpenCode check for updates every 2 days instead of
+#    every 4 hours. Omarchy's /etc/mise/conf.d/omarchy-tools.toml sets
+#    auto_update = "4h", and these agents release several times a day, so most
+#    launches first downloaded an update (~160 MB for Claude). The override goes
+#    in ~/.config/mise/config.toml, which replaces Omarchy's whole entry for the
+#    tool, so it repeats its other options.
 # 2. A daily systemd user timer runs `mise prune --tools`, removing tool versions
 #    nothing uses any more. Omarchy sets upgrade.auto_prune = false, so every
 #    update of every mise tool was kept (13 GB, 5.5 GB of it Claude). mise prune
@@ -15,15 +16,19 @@
 set -e
 
 SYSTEMD_USER_DIR="$HOME/.config/systemd/user"
+AGENT_TOOLS=(claude codex opencode)
+AUTO_UPDATE="2d"
 
 echo "Configuring mise..."
 
-# --- 1. CLAUDE UPDATE CHECK EVERY 2 DAYS ---
-mise config set --global tools.claude.version latest
-mise config set --global tools.claude.lazy true
-mise config set --global tools.claude.auto_update 2d
-mise config set --global tools.claude.minimum_release_age 0s
-echo "Claude update check set to every 2 days in ~/.config/mise/config.toml"
+# --- 1. AGENT UPDATE CHECK EVERY 2 DAYS ---
+for tool in "${AGENT_TOOLS[@]}"; do
+    mise config set --global "tools.$tool.version" latest
+    mise config set --global "tools.$tool.lazy" true
+    mise config set --global "tools.$tool.auto_update" "$AUTO_UPDATE"
+    mise config set --global "tools.$tool.minimum_release_age" 0s
+done
+echo "Update check set to every $AUTO_UPDATE for ${AGENT_TOOLS[*]} in ~/.config/mise/config.toml"
 
 # --- 2. DAILY PRUNE OF UNUSED TOOL VERSIONS ---
 mkdir -p "$SYSTEMD_USER_DIR"
@@ -56,5 +61,5 @@ echo "Enabled mise-prune.timer (daily mise prune --tools)"
 
 echo ""
 echo "mise configured:"
-echo "  - Claude update check: every 2 days"
+echo "  - Update check for ${AGENT_TOOLS[*]}: every $AUTO_UPDATE"
 echo "  - Unused tool versions: pruned daily"

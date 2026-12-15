@@ -56,7 +56,7 @@ Configures a **Framework 13 (AMD Ryzen AI 7 350 + Radeon 860M)** for gaming:
 - **Theme:** Downloads a custom milky way wallpaper and applies the Synthwave84 Omarchy theme.
 - **Omarchy Shell Bar:** Configures top bar clock format (`d MMMM (dddd)  HH:mm`) via `omarchy bar` and adds an App name widget (`configs/omarchy-plugins/supplement.app-name`) showing the focused application's name, like the macOS menu bar, in place of the built-in Active window widget.
 - **Nightlight:** Configures `hyprsunset` for a fixed schedule (21:00 to 07:00 at 3300K warmth).
-- **mise:** Claude Code checks for updates every 2 days instead of Omarchy's 4 hours (`~/.config/mise/config.toml`), and a daily `mise-prune.timer` (systemd user timer) runs `mise prune --tools` to remove tool versions nothing uses any more. Omarchy keeps every old version of every mise tool, which had grown to 13 GB.
+- **mise:** Claude Code, Codex and OpenCode check for updates every 2 days instead of Omarchy's 4 hours (`~/.config/mise/config.toml`), and a daily `mise-prune.timer` (systemd user timer) runs `mise prune --tools` to remove tool versions nothing uses any more. Omarchy keeps every old version of every mise tool, which had grown to 13 GB.
 - **Screensaver:** Configures infinite Matrix rain via `ttfx` while retaining full Omarchy cursor and dismissal handling.
 - **Idle Behavior:** Sets 30-minute lock timeout and boots into stay-awake mode.
 - **Browser Shortcuts (macOS-style):** When focused on Chromium or Google Chrome:
