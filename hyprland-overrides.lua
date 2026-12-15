@@ -202,3 +202,8 @@ o.rebind("SUPER + SHIFT + Z", "Redo (Ctrl+Shift+Z)", function()
     send_keys("CTRL SHIFT", "Z")
   end
 end)
+
+-- SUPER + CTRL + Q -> Lock screen, like macOS Cmd+Ctrl+Q.
+-- SUPER + SHIFT + L locks too; Omarchy's SUPER + CTRL + L still works.
+o.bind("SUPER + CTRL + Q", "Lock system", "omarchy-system-lock")
+o.bind("SUPER + SHIFT + L", "Lock system", "omarchy-system-lock")
