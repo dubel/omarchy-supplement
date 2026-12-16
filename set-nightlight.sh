@@ -1,41 +1,59 @@
 #!/bin/bash
 
-# Configure scheduled nightlight for Omarchy 4.x (Quattro).
+# Configure a nightlight that follows the real sunset and sunrise for Omarchy 4.x (Quattro).
 # Omarchy 4.x natively uses hyprsunset for blue light filtering and screen warmth.
-# Schedules are defined declaratively in ~/.config/hypr/hyprsunset.conf.
+# hyprsunset only knows fixed clock times (~/.config/hypr/hyprsunset.conf), so a daily
+# systemd user timer runs update-nightlight-schedule.py, which computes today's sunrise
+# and sunset for the current location and rewrites that file.
 
 set -e
 
-HYPRSUNSET_CONF="$HOME/.config/hypr/hyprsunset.conf"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+UPDATER="$SCRIPT_DIR/update-nightlight-schedule.py"
 AUTOSTART_LUA="$HOME/.config/hypr/autostart.lua"
+SYSTEMD_USER_DIR="$HOME/.config/systemd/user"
 
-NIGHT_TEMP=3300
-SUNSET="21:00"
-SUNRISE="07:00"
+echo "Configuring Omarchy nightlight to follow sunset and sunrise..."
 
-echo "Configuring Omarchy nightlight (${NIGHT_TEMP}K from ${SUNSET} to ${SUNRISE})..."
+# 1. Sun position calculations
+if ! pacman -Q python-astral &>/dev/null; then
+    omarchy pkg add python-astral
+fi
 
-mkdir -p "$(dirname "$HYPRSUNSET_CONF")"
+# 2. Daily timer that rewrites the hyprsunset schedule.
+# Persistent=true catches up after the laptop was off or suspended over midnight.
+# KillMode=process keeps the hyprsunset the updater relaunches alive after it exits.
+mkdir -p "$SYSTEMD_USER_DIR"
 
-# 1. Write the hyprsunset profile schedule
-cat > "$HYPRSUNSET_CONF" << EOF
-# Configured by omarchy-supplement
-# Reset to neutral/daylight at sunrise
-profile {
-    time = ${SUNRISE}
-    identity = true
-}
+cat > "$SYSTEMD_USER_DIR/nightlight-schedule.service" << EOF
+[Unit]
+Description=Set the hyprsunset schedule to today's sunrise and sunset
+After=network-online.target
 
-# Apply warm color temperature at sunset
-profile {
-    time = ${SUNSET}
-    temperature = ${NIGHT_TEMP}
-}
+[Service]
+Type=oneshot
+KillMode=process
+ExecStart=/usr/bin/python3 $UPDATER
 EOF
 
-echo "Wrote schedule to $HYPRSUNSET_CONF"
+cat > "$SYSTEMD_USER_DIR/nightlight-schedule.timer" << 'EOF'
+[Unit]
+Description=Set the hyprsunset schedule to today's sunrise and sunset, daily
 
-# 2. Ensure hyprsunset autostarts with Hyprland
+[Timer]
+OnCalendar=*-*-* 00:05
+OnStartupSec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
+EOF
+
+systemctl --user daemon-reload
+systemctl --user enable --now nightlight-schedule.timer
+echo "Enabled nightlight-schedule.timer (daily, after midnight and at login)"
+
+# 3. Ensure hyprsunset autostarts with Hyprland
 if [ -f "$AUTOSTART_LUA" ]; then
     MARKER='o.launch_on_start("hyprsunset")'
     if ! grep -qF -- "$MARKER" "$AUTOSTART_LUA"; then
@@ -48,10 +66,9 @@ if [ -f "$AUTOSTART_LUA" ]; then
     fi
 fi
 
-# 3. Restart hyprsunset daemon to reload profiles
-if command -v omarchy &>/dev/null; then
-    omarchy restart hyprsunset 2>/dev/null || true
-fi
+# 4. Write today's schedule now (restarts hyprsunset if the schedule changed)
+python3 "$UPDATER"
 
-echo "Nightlight configured: ${NIGHT_TEMP}K at ${SUNSET}, neutral at ${SUNRISE}."
+echo "Nightlight configured: warm from sunset to sunrise at your location."
+echo "Location comes from 'omarchy weather location' (pin one with --set <name> lat,lon)."
 echo "Tip: You can manually toggle nightlight on/off anytime with 'omarchy toggle nightlight'."
