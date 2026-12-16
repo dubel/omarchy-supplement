@@ -37,7 +37,7 @@ The `./install-all.sh` script automates setup across the following categories:
 ### 2. Applications
 - **Chromium:** Configures Chromium to allow Google Account sync using Omarchy's OAuth flags.
 - **GitHub CLI:** Installs `gh` and configures Git credential helper.
-- **Tools:** GitHub Desktop, Signal, Zed, Slack, Microsoft Teams, and Antigravity IDE.
+- **Tools:** GitHub Desktop, Signal, ChatGPT desktop (with Codex), Zed, Slack, Microsoft Teams, and Antigravity IDE.
 
 ### 3. Web Apps
 Installs desktop launchers (accessible via `SUPER + SPACE`) for web applications:
