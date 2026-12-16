@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rewrite the hyprsunset schedule from today's real sunrise and sunset.
 
-Run daily by nightlight-schedule.timer (installed by set-nightlight.sh).
+Run daily at noon and at login by nightlight-schedule.timer (installed by set-nightlight.sh).
 Location: coordinates pinned with `omarchy weather location --set <name> lat,lon`,
 else the IP lookup Omarchy's weather panel uses (geo.omarchy.org). The last good
 location is cached so the schedule still updates offline. Without any location,
@@ -14,7 +14,7 @@ import subprocess
 import sys
 import time
 import urllib.request
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -102,18 +102,34 @@ def main():
     content = render(times["sunrise"], times["sunset"])
     print(f"Sunrise {times['sunrise']:%H:%M}, sunset {times['sunset']:%H:%M} at {loc[0]:.2f},{loc[1]:.2f}")
 
-    if CONF.exists() and CONF.read_text() == content:
+    if not (CONF.exists() and CONF.read_text() == content):
+        CONF.parent.mkdir(parents=True, exist_ok=True)
+        tmp = CONF.with_suffix(".conf.tmp")
+        tmp.write_text(content)
+        tmp.replace(CONF)
+
+    # hyprsunset reads its profiles only at start, so one started before the
+    # file last changed needs a restart; with no hyprsunset running, the next
+    # login's autostart picks the file up. A restart drops the warm tint until
+    # the new instance is up, which flashes the screen at night, so it happens
+    # only in daylight. Otherwise a later run (noon timer, next login) does it.
+    started = started_at()
+    if started is None or not os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
         return
-
-    CONF.parent.mkdir(parents=True, exist_ok=True)
-    tmp = CONF.with_suffix(".conf.tmp")
-    tmp.write_text(content)
-    tmp.replace(CONF)
-
-    # hyprsunset reads its profiles only at start. Restart it if it runs in a
-    # live session; otherwise the next login's autostart picks the file up.
-    if running() and os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+    if started >= CONF.stat().st_mtime:
+        return
+    now = datetime.now(local_zone())
+    if times["sunrise"] <= now < times["sunset"]:
         restart_hyprsunset()
+    else:
+        print("Schedule changed after dark, hyprsunset restarts on the next daytime run")
+
+
+def started_at():
+    """Start time (epoch seconds) of the oldest running hyprsunset, or None."""
+    ps = subprocess.run(["ps", "-C", "hyprsunset", "-o", "etimes="], capture_output=True, text=True)
+    elapsed = [int(s) for s in ps.stdout.split()]
+    return time.time() - max(elapsed) if elapsed else None
 
 
 def running():

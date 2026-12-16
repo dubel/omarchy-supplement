@@ -21,7 +21,8 @@ if ! pacman -Q python-astral &>/dev/null; then
 fi
 
 # 2. Daily timer that rewrites the hyprsunset schedule.
-# Persistent=true catches up after the laptop was off or suspended over midnight.
+# Noon, when the screen is not tinted, so the hyprsunset restart is invisible.
+# Persistent=true catches up after the laptop was off or suspended over noon.
 # KillMode=process keeps the hyprsunset the updater relaunches alive after it exits.
 mkdir -p "$SYSTEMD_USER_DIR"
 
@@ -41,7 +42,7 @@ cat > "$SYSTEMD_USER_DIR/nightlight-schedule.timer" << 'EOF'
 Description=Set the hyprsunset schedule to today's sunrise and sunset, daily
 
 [Timer]
-OnCalendar=*-*-* 00:05
+OnCalendar=*-*-* 12:00
 OnStartupSec=1min
 Persistent=true
 
@@ -51,7 +52,7 @@ EOF
 
 systemctl --user daemon-reload
 systemctl --user enable --now nightlight-schedule.timer
-echo "Enabled nightlight-schedule.timer (daily, after midnight and at login)"
+echo "Enabled nightlight-schedule.timer (daily at noon and at login)"
 
 # 3. Ensure hyprsunset autostarts with Hyprland
 if [ -f "$AUTOSTART_LUA" ]; then
@@ -66,7 +67,7 @@ if [ -f "$AUTOSTART_LUA" ]; then
     fi
 fi
 
-# 4. Write today's schedule now (restarts hyprsunset if the schedule changed)
+# 4. Write today's schedule now (restarts hyprsunset only in daylight)
 python3 "$UPDATER"
 
 echo "Nightlight configured: warm from sunset to sunrise at your location."
