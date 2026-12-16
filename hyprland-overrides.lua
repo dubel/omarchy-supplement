@@ -26,7 +26,11 @@ hl.config({
   },
 })
 
--- Enable touchpad gestures for changing workspaces (3-finger horizontal swipe)
+-- Enable touchpad gestures for changing workspaces (3-finger horizontal swipe).
+-- Omarchy's default gestures.lua binds 3-finger left/right to discrete r-1/r+1,
+-- which runs the opposite way and shadows this one, so unset those first.
+hl.gesture({ fingers = 3, direction = "left", action = "unset" })
+hl.gesture({ fingers = 3, direction = "right", action = "unset" })
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 -- Scroll faster in the terminal (Foot is default, keep Alacritty as fallback)
