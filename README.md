@@ -38,6 +38,7 @@ The `./install-all.sh` script automates setup across the following categories:
 - **Chromium:** Configures Chromium to allow Google Account sync using Omarchy's OAuth flags.
 - **GitHub CLI:** Installs `gh` and configures Git credential helper.
 - **Tools:** GitHub Desktop, Signal, ChatGPT desktop (with Codex), Orca (agent orchestrator), Zed, Slack, Microsoft Teams, and Antigravity IDE.
+- **Shelf:** builds [Shelf](https://github.com/dubel/shelf) (a private repo, cloned with `gh` into `~/Work/shelf`) and installs it to `~/.local`: one window for Amazon Kindle purchases (Cloud Reader inside the app), the Calibre library, and a Paperwhite connected over USB (mount, send with EPUB to AZW3 conversion, eject). Installs `calibre`, `udisks2` and `qt6-webengine` with it.
 
 ### 3. Web Apps
 Installs desktop launchers (accessible via `SUPER + SPACE`) for web applications:
