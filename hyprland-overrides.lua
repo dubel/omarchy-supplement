@@ -86,14 +86,21 @@ o.rebind("SUPER + R", "Browser reload page", function()
   end
 end)
 
--- SUPER + SHIFT + G -> Go to folder in Nautilus, like macOS Finder Cmd+Shift+G.
--- Ctrl+L opens Nautilus's location bar with the current path selected, so typing
--- (e.g. ~/Downloads or /etc/hosts) replaces it. Elsewhere the key keeps Omarchy's
--- default and launches Signal.
-o.rebind("SUPER + SHIFT + G", "Go to folder in Nautilus or Signal", function()
+-- SUPER + SHIFT + G -> Go to folder in the file manager, like macOS Finder Cmd+Shift+G.
+-- Ctrl+L opens the path bar in Files (folio, Omarchy's file manager), in its
+-- open/save dialog (folio-chooser) and in Nautilus, so typing (e.g. ~/Downloads
+-- or /etc/hosts) goes there. Elsewhere the key keeps Omarchy's default and
+-- launches Signal.
+local file_manager_classes = {
+  ["folio"] = true,
+  ["folio-chooser"] = true,
+  ["org.gnome.nautilus"] = true,
+}
+
+o.rebind("SUPER + SHIFT + G", "Go to folder in Files or Signal", function()
   local window = hl.get_active_window()
   local class = ((window and window.class) or ""):lower()
-  if class == "org.gnome.nautilus" then
+  if file_manager_classes[class] then
     send_keys("CTRL", "L")
   else
     hl.exec_cmd("omarchy-launch-signal")
